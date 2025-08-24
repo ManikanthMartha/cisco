@@ -1,0 +1,2 @@
+Link failed: ('R1', 'R3')
+Affected pairs (src,dst):

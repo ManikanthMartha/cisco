@@ -1,0 +1,28 @@
+hostname R3
+!
+interface FastEthernet0/0
+ description to Switch1
+ ip address 192.168.2.1 255.255.255.0
+ mtu 1500
+ speed 100
+ no shutdown
+!
+interface FastEthernet0/1
+ description to R1 Fa0/1 (Primary Path)
+ ip address 10.0.0.2 255.255.255.252
+ mtu 1500
+ speed 1000
+ no shutdown
+!
+interface FastEthernet1/1
+ description to R2 Fa1/1
+ ip address 10.0.0.10 255.255.255.252
+ mtu 1500
+ speed 1000
+ no shutdown
+!
+router ospf 1
+ network 192.168.2.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ network 10.0.0.8 0.0.0.3 area 0
+!

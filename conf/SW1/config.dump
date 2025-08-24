@@ -1,0 +1,17 @@
+hostname SW1
+!
+interface FastEthernet0/1
+ description to PC0
+ switchport mode access
+ switchport access vlan 10
+!
+interface FastEthernet0/2
+ description to Laptop0
+ switchport mode access
+ switchport access vlan 10
+!
+interface GigabitEthernet0/1
+ description to R1 Fa0/0
+ switchport mode access
+ switchport access vlan 10
+!

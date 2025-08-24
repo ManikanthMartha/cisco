@@ -1,0 +1,236 @@
+{
+  "nodes": {
+    "R1": {
+      "type": "switch",
+      "interfaces": {
+        "FastEthernet0/0": {
+          "description": "to Switch0",
+          "ip": "192.168.1.1/24",
+          "mtu": 1500,
+          "speed_mbps": 100
+        },
+        "FastEthernet0/1": {
+          "description": "to R3 Fa0/1 (Primary Path)",
+          "ip": "10.0.0.1/30",
+          "mtu": 1500,
+          "speed_mbps": 1000
+        },
+        "FastEthernet1/0": {
+          "description": "to R2 Fa1/0 (Backup Path)",
+          "ip": "10.0.0.5/30",
+          "mtu": 1500,
+          "speed_mbps": 1000
+        }
+      }
+    },
+    "R2": {
+      "type": "switch",
+      "interfaces": {
+        "FastEthernet1/0": {
+          "description": "to R1 Fa1/0 (Backup Path)",
+          "ip": "10.0.0.6/30",
+          "mtu": 1400,
+          "speed_mbps": 1000
+        },
+        "FastEthernet1/1": {
+          "description": "to R3 Fa1/1",
+          "ip": "10.0.0.9/30",
+          "mtu": 1500,
+          "speed_mbps": 1000
+        }
+      }
+    },
+    "R3": {
+      "type": "switch",
+      "interfaces": {
+        "FastEthernet0/0": {
+          "description": "to Switch1",
+          "ip": "192.168.2.1/24",
+          "mtu": 1500,
+          "speed_mbps": 100
+        },
+        "FastEthernet0/1": {
+          "description": "to R1 Fa0/1 (Primary Path)",
+          "ip": "10.0.0.2/30",
+          "mtu": 1500,
+          "speed_mbps": 1000
+        },
+        "FastEthernet1/1": {
+          "description": "to R2 Fa1/1",
+          "ip": "10.0.0.10/30",
+          "mtu": 1500,
+          "speed_mbps": 1000
+        }
+      }
+    },
+    "SW1": {
+      "type": "router",
+      "interfaces": {
+        "FastEthernet0/1": {
+          "description": "to PC0",
+          "access_vlan": 10
+        },
+        "FastEthernet0/2": {
+          "description": "to Laptop0",
+          "access_vlan": 10
+        },
+        "GigabitEthernet0/1": {
+          "description": "to R1 Fa0/0",
+          "access_vlan": 10
+        }
+      }
+    },
+    "SW2": {
+      "type": "router",
+      "interfaces": {
+        "FastEthernet0/1": {
+          "description": "to PC1",
+          "access_vlan": 20
+        },
+        "FastEthernet0/2": {
+          "description": "to Server0",
+          "access_vlan": 20
+        },
+        "GigabitEthernet0/1": {
+          "description": "to R3 Fa0/0",
+          "access_vlan": 20
+        }
+      }
+    }
+  },
+  "links": [
+    {
+      "endpoints": [
+        "R1:FastEthernet0/1",
+        "R3:FastEthernet0/1"
+      ],
+      "network": "10.0.0.0/30"
+    },
+    {
+      "endpoints": [
+        "R1:FastEthernet1/0",
+        "R2:FastEthernet1/0"
+      ],
+      "network": "10.0.0.4/30"
+    },
+    {
+      "endpoints": [
+        "R2:FastEthernet1/1",
+        "R3:FastEthernet1/1"
+      ],
+      "network": "10.0.0.8/30"
+    },
+    {
+      "endpoints": [
+        "R1:FastEthernet0/1",
+        "R3:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R1:FastEthernet0/1",
+        "R3:FastEthernet1/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R1:FastEthernet1/0",
+        "R2:FastEthernet1/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R2:FastEthernet1/0",
+        "R1:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R2:FastEthernet1/0",
+        "R1:FastEthernet0/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R2:FastEthernet1/1",
+        "R3:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R2:FastEthernet1/1",
+        "R3:FastEthernet0/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R3:FastEthernet0/1",
+        "R1:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R3:FastEthernet0/1",
+        "R1:FastEthernet1/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "R3:FastEthernet1/1",
+        "R2:FastEthernet1/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW1:GigabitEthernet0/1",
+        "R1:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW1:GigabitEthernet0/1",
+        "R1:FastEthernet0/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW1:GigabitEthernet0/1",
+        "R1:FastEthernet1/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW2:GigabitEthernet0/1",
+        "R3:FastEthernet0/0"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW2:GigabitEthernet0/1",
+        "R3:FastEthernet0/1"
+      ],
+      "note": "from-desc"
+    },
+    {
+      "endpoints": [
+        "SW2:GigabitEthernet0/1",
+        "R3:FastEthernet1/1"
+      ],
+      "note": "from-desc"
+    }
+  ]
+}

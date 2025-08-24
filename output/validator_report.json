@@ -1,0 +1,78 @@
+{
+  "duplicate_ips": [],
+  "overlaps": [
+    {
+      "type": "overlap",
+      "net_a": "10.0.0.4/30",
+      "net_b": "10.0.0.4/30",
+      "devices": [
+        "R1:FastEthernet1/0",
+        "R2:FastEthernet1/0"
+      ]
+    },
+    {
+      "type": "overlap",
+      "net_a": "10.0.0.0/30",
+      "net_b": "10.0.0.0/30",
+      "devices": [
+        "R1:FastEthernet0/1",
+        "R3:FastEthernet0/1"
+      ]
+    },
+    {
+      "type": "overlap",
+      "net_a": "10.0.0.8/30",
+      "net_b": "10.0.0.8/30",
+      "devices": [
+        "R2:FastEthernet1/1",
+        "R3:FastEthernet1/1"
+      ]
+    }
+  ],
+  "mtu": [
+    {
+      "type": "mtu_mismatch",
+      "link": [
+        "R1:FastEthernet1/0",
+        "R2:FastEthernet1/0"
+      ],
+      "mtus": [
+        1500,
+        1400
+      ]
+    },
+    {
+      "type": "mtu_mismatch",
+      "link": [
+        "R2:FastEthernet1/0",
+        "R1:FastEthernet0/0"
+      ],
+      "mtus": [
+        1400,
+        1500
+      ]
+    },
+    {
+      "type": "mtu_mismatch",
+      "link": [
+        "R2:FastEthernet1/0",
+        "R1:FastEthernet0/1"
+      ],
+      "mtus": [
+        1400,
+        1500
+      ]
+    },
+    {
+      "type": "mtu_mismatch",
+      "link": [
+        "R3:FastEthernet1/1",
+        "R2:FastEthernet1/0"
+      ],
+      "mtus": [
+        1500,
+        1400
+      ]
+    }
+  ]
+}
